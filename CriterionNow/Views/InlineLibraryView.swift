@@ -71,6 +71,13 @@ struct InlineLibraryView: View {
 
     var body: some View {
         VStack(spacing: 6) {
+            if let error = libraryVM.errorMessage, !libraryVM.movies.isEmpty {
+                Label(error, systemImage: "exclamationmark.triangle")
+                    .font(.system(size: 9))
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 24)
+            }
             if libraryVM.isLoadingCollection {
                 VStack(spacing: 0) {
                     // Back button always accessible even while loading
@@ -729,11 +736,17 @@ struct InlineLibraryView: View {
         .frame(height: 200)
     }
 
+    static func emptyStateLines(error: String?) -> (title: String, detail: String) {
+        if let error { return ("Couldn't load your list", error) }
+        return ("No films in your list", "Stream once to log in, then add films")
+    }
+
     private var emptyView: some View {
-        VStack(spacing: 8) {
+        let lines = Self.emptyStateLines(error: libraryVM.movies.isEmpty ? libraryVM.errorMessage : nil)
+        return VStack(spacing: 8) {
             Image(systemName: "books.vertical").font(.system(size: 24)).foregroundStyle(.tertiary)
-            Text("No films in your list").font(.system(size: 11)).foregroundStyle(.secondary)
-            Text("Stream once to log in, then add films").font(.system(size: 9)).foregroundStyle(.tertiary)
+            Text(lines.title).font(.system(size: 11)).foregroundStyle(.secondary)
+            Text(lines.detail).font(.system(size: 9)).foregroundStyle(.tertiary).multilineTextAlignment(.center)
             Button("Load Library") {
                 Task { await libraryVM.loadLibrary() }
             }

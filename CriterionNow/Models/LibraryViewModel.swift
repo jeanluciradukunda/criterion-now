@@ -18,12 +18,17 @@ class LibraryViewModel: ObservableObject {
     @Published var collectionFilms: [LibraryMovie] = []
     @Published var isLoadingCollection = false
 
-    let libraryService = CriterionLibraryService()
+    let libraryService: CriterionLibraryService
     private let tmdbService = TMDBService()
     private let soundtrackService = SoundtrackService()
     private let cache = CacheService.shared
-    private let store = LocalStore.shared
+    private let store: LocalStore
     private weak var playerManager: PlayerManager?
+
+    init(libraryService: CriterionLibraryService? = nil, store: LocalStore = .shared) {
+        self.libraryService = libraryService ?? CriterionLibraryService()
+        self.store = store
+    }
 
     func connectPlayer(_ player: PlayerManager) {
         self.playerManager = player
@@ -230,15 +235,16 @@ class LibraryViewModel: ObservableObject {
 
     func loadCollection(_ collection: LibraryMovie) async {
         // Check if already loaded in memory
+        // Collections cached empty before stale URLs were caught count as misses, so a fresh URL can fill them.
         if let idx = movies.firstIndex(where: { $0.id == collection.id }),
-           movies[idx].isCollectionLoaded {
+           movies[idx].isCollectionLoaded, !movies[idx].collectionFilms.isEmpty {
             activeCollection = movies[idx]
             collectionFilms = movies[idx].collectionFilms
             return
         }
 
         // Check local store
-        if let stored = await store.loadCollection(slug: collection.slug) {
+        if let stored = await store.loadCollection(slug: collection.slug), !stored.films.isEmpty {
             let films = stored.films.map { LibraryMovie.fromStored($0) }
             if let idx = movies.firstIndex(where: { $0.id == collection.id }) {
                 movies[idx].collectionDescription = stored.description
@@ -260,6 +266,11 @@ class LibraryViewModel: ObservableObject {
 
         do {
             let (description, rawFilms) = try await libraryService.fetchCollectionFilms(url: collection.criterionURL)
+            // A stale pre-redesign URL loads a 404 with no cards; caching that would pin the collection empty.
+            guard !rawFilms.isEmpty else {
+                isLoadingCollection = false
+                return
+            }
             collectionFilms = rawFilms
 
             let enriched = await enrichMoviesConcurrently(rawFilms, concurrency: 5)
