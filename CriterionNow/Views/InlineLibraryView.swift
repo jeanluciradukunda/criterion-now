@@ -71,6 +71,13 @@ struct InlineLibraryView: View {
 
     var body: some View {
         VStack(spacing: 6) {
+            if let error = libraryVM.errorMessage, !libraryVM.movies.isEmpty {
+                Label(error, systemImage: "exclamationmark.triangle")
+                    .font(.system(size: 9))
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 24)
+            }
             if libraryVM.isLoadingCollection {
                 VStack(spacing: 0) {
                     // Back button always accessible even while loading

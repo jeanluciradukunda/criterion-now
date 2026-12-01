@@ -8,10 +8,15 @@ actor LocalStore {
     private let fileManager = FileManager.default
     private let encoder = JSONEncoder()
     private let decoder = JSONDecoder()
+    private let directory: URL?
+
+    init(directory: URL? = nil) {
+        self.directory = directory
+    }
 
     private var storeDirectory: URL {
         let appSupport = fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
-        let dir = appSupport.appendingPathComponent("CriterionNow", isDirectory: true)
+        let dir = directory ?? appSupport.appendingPathComponent("CriterionNow", isDirectory: true)
         try? fileManager.createDirectory(at: dir, withIntermediateDirectories: true)
         return dir
     }

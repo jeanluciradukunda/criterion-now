@@ -56,6 +56,14 @@ struct LibraryView: View {
                     .padding(.top, 24)
                     .padding(.bottom, 32)
 
+                if let error = viewModel.errorMessage, !viewModel.movies.isEmpty {
+                    Label(error, systemImage: "exclamationmark.triangle")
+                        .font(.system(size: 12))
+                        .foregroundStyle(.secondary)
+                        .padding(.horizontal, 36)
+                        .padding(.bottom, 16)
+                }
+
                 if viewModel.isLoading && viewModel.movies.isEmpty {
                     loadingView
                 } else if let error = viewModel.errorMessage, viewModel.movies.isEmpty {
