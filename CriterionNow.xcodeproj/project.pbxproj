@@ -56,6 +56,7 @@
 		B63914FC9F9649D70394B89A /* my-list.html in Resources */ = {isa = PBXBuildFile; fileRef = EE602E07E99681ECC3F17175 /* my-list.html */; };
 		B74A6B9B7C22449E0F1B2E9D /* HistoryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C80FB535E95478A04B862EA4 /* HistoryViewModel.swift */; };
 		BA75EC726D5D001E64A4B6AC /* LastFMService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB0839A231B44308FD186BA1 /* LastFMService.swift */; };
+		BB081C315267FF2432036DFE /* MenuBarOnlyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46CA353BFEC7D384B7CCA17C /* MenuBarOnlyTests.swift */; };
 		BF8579CDD50F461834DA7A9C /* RadarChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 291E9BBFB9BA327FEF80F27D /* RadarChartView.swift */; };
 		CD15594F83F1CB7617C4F749 /* StatisticsWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = D90EE1812935A0975F3D6555 /* StatisticsWindow.swift */; };
 		CE7929FEEF2D214048AF6685 /* StatisticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D8BE28F0E7F7878711BA552 /* StatisticsView.swift */; };
@@ -124,6 +125,7 @@
 		2D0560B46627834A0CACCEC2 /* LibraryWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryWindow.swift; sourceTree = "<group>"; };
 		391EC90D9AD256CAD3D715F6 /* CriterionNowTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CriterionNowTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		3D8BE28F0E7F7878711BA552 /* StatisticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsView.swift; sourceTree = "<group>"; };
+		46CA353BFEC7D384B7CCA17C /* MenuBarOnlyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarOnlyTests.swift; sourceTree = "<group>"; };
 		4A6E584A60E77792560629D2 /* CriterionNowWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CriterionNowWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		5015A34AAF93F2A30314B959 /* SoundtrackService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundtrackService.swift; sourceTree = "<group>"; };
 		5626D5C45A445A09731F6A18 /* StatisticsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsViewModel.swift; sourceTree = "<group>"; };
@@ -306,6 +308,7 @@
 				86326163D6E9B36C1E718BB0 /* CriterionNowPlayingTests.swift */,
 				73940D2246F47685966B809C /* KeychainServiceTests.swift */,
 				59F14782B5C64D6FE50F84F0 /* LibraryViewModelTests.swift */,
+				46CA353BFEC7D384B7CCA17C /* MenuBarOnlyTests.swift */,
 				AA36E6D1A27D64B281D99018 /* SoundtrackLinkTests.swift */,
 				948247B38EB029B4159D4B8C /* TransportSecurityTests.swift */,
 				4F6C66A6D6690A8F3CDC1696 /* Fixtures */,
@@ -539,6 +542,7 @@
 				8B1F4051063B85FC144266B8 /* CriterionNowPlayingTests.swift in Sources */,
 				81D12E10CD7AF1021F72DC9F /* KeychainServiceTests.swift in Sources */,
 				5CAA1195D6ABC1DE25CCCB3B /* LibraryViewModelTests.swift in Sources */,
+				BB081C315267FF2432036DFE /* MenuBarOnlyTests.swift in Sources */,
 				F7CA7059A30D88170F3FA8C7 /* SoundtrackLinkTests.swift in Sources */,
 				30D483BB8A55E6324ACFD183 /* TransportSecurityTests.swift in Sources */,
 			);
@@ -595,6 +599,8 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "";
+				INFOPLIST_KEY_CFBundleDisplayName = "Criterion Now";
+				INFOPLIST_KEY_LSUIElement = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -755,6 +761,8 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "";
+				INFOPLIST_KEY_CFBundleDisplayName = "Criterion Now";
+				INFOPLIST_KEY_LSUIElement = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
