@@ -50,6 +50,12 @@ final class LibraryViewModelTests: XCTestCase {
         XCTAssertFalse(viewModel.isLoading)
     }
 
+    func testAnEmptyLibraryShowsTheRefreshErrorInsteadOfNoFilms() {
+        let message = CriterionError.signedOut.errorDescription
+        XCTAssertEqual(InlineLibraryView.emptyStateLines(error: message).detail, message)
+        XCTAssertEqual(InlineLibraryView.emptyStateLines(error: nil).title, "No films in your list")
+    }
+
     func testACollectionCachedEmptyIsFetchedAgain() async {
         let store = makeStore()
         let collection = item("directed-by-agnes-varda", .collection)
